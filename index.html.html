@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>8-Step Sales Process — Dream Home Roofers</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0f0f0e;--surface:#1a1a18;--surface2:#222220;
+  --border:rgba(255,255,255,0.08);--text:#e8e6df;--muted:#8a8880;--accent:#e8b86d;
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
+
+header{padding:20px 20px 16px;border-bottom:1px solid var(--border);}
+header h1{font-family:'DM Serif Display',serif;font-size:22px;font-weight:400;color:var(--text);letter-spacing:-0.02em;}
+header p{font-size:12px;color:var(--muted);margin-top:4px;}
+.hint{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--accent);}
+.hint-dot{width:6px;height:6px;border-radius:50%;background:var(--accent);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+.chart{padding:24px 16px 60px;max-width:600px;margin:0 auto;}
+
+.flow-node{display:flex;align-items:stretch;}
+.node-left{width:48px;display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.node-num{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex-shrink:0;margin-top:10px;color:#0f0f0e;}
+.node-line{width:2px;flex:1;min-height:12px;margin:3px 0;opacity:0.3;border-radius:1px;}
+.node-body{flex:1;padding:6px 0 6px 8px;}
+.node-card{border-radius:12px;padding:14px 16px;cursor:pointer;border:1px solid transparent;transition:transform 0.15s,box-shadow 0.15s;-webkit-tap-highlight-color:transparent;}
+.node-card:active{transform:scale(0.97);}
+.card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;}
+.card-title{font-size:15px;font-weight:600;letter-spacing:-0.01em;line-height:1.2;}
+.card-tag{font-size:10px;padding:3px 8px;border-radius:20px;font-weight:500;white-space:nowrap;flex-shrink:0;margin-top:2px;}
+.card-sub{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.5;}
+.card-tap{font-size:11px;margin-top:6px;opacity:0.5;}
+
+.connector{display:flex;justify-content:center;padding-left:48px;height:28px;align-items:center;}
+.decision-wrap{display:flex;justify-content:center;padding-left:48px;margin:2px 0;}
+.decision-label{display:flex;justify-content:space-between;padding:4px 4px 6px 48px;font-size:11px;}
+
+.outcomes{display:flex;gap:10px;margin-top:6px;}
+.outcome-card{flex:1;border-radius:10px;padding:12px 14px;cursor:pointer;border:1px solid;transition:transform 0.15s;-webkit-tap-highlight-color:transparent;}
+.outcome-card:active{transform:scale(0.97);}
+.outcome-title{font-size:13px;font-weight:600;}
+.outcome-sub{font-size:11px;margin-top:3px;opacity:0.65;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.8);z-index:100;display:flex;align-items:flex-end;opacity:0;pointer-events:none;transition:opacity 0.25s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-sheet{background:var(--surface);border-radius:20px 20px 0 0;width:100%;max-height:90vh;display:flex;flex-direction:column;transform:translateY(100%);transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);}
+.modal-overlay.open .modal-sheet{transform:translateY(0);}
+.modal-handle{width:36px;height:4px;background:rgba(255,255,255,0.15);border-radius:2px;margin:12px auto 0;flex-shrink:0;}
+.modal-header{padding:14px 18px 12px;display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--border);flex-shrink:0;}
+.modal-badge{font-size:10px;font-weight:600;padding:3px 10px;border-radius:20px;letter-spacing:0.04em;text-transform:uppercase;}
+.modal-close{width:30px;height:30px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;-webkit-tap-highlight-color:transparent;}
+.modal-scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;flex:1;}
+.modal-body{padding:18px 18px 40px;}
+.modal-title{font-family:'DM Serif Display',serif;font-size:24px;font-weight:400;letter-spacing:-0.02em;line-height:1.2;margin-bottom:3px;}
+.modal-page{font-size:12px;color:var(--muted);margin-bottom:18px;}
+.section{margin-bottom:18px;}
+.section-label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted);margin-bottom:6px;}
+.section-text{font-size:14px;line-height:1.7;color:#c8c6be;}
+.script-box{background:var(--surface2);border-radius:10px;padding:14px 16px;border-left:3px solid;font-size:13px;line-height:1.7;color:var(--text);font-style:italic;}
+.tactics{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.tactics li{display:flex;gap:10px;font-size:13px;line-height:1.55;color:#c8c6be;}
+.tac-dot{width:6px;height:6px;border-radius:50%;flex-shrink:0;margin-top:6px;}
+.obj-box{background:var(--surface2);border-radius:10px;padding:14px 16px;font-size:13px;line-height:1.65;color:#c8c6be;border:1px solid var(--border);}
+.divider{height:1px;background:var(--border);margin:16px 0;}
+
+@media(min-width:768px){
+  .modal-overlay{align-items:stretch;}
+  .modal-sheet{border-radius:0;max-height:100%;width:min(460px,50vw);margin-left:auto;transform:translateX(100%);}
+  .modal-overlay.open .modal-sheet{transform:translateX(0);}
+  .modal-handle{display:none;}
+  .page-layout{display:flex;height:calc(100vh - 73px);}
+  .chart-wrap{flex:1;overflow-y:auto;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>8-Step Sales Process</h1>
+  <p>Dream Home Roofers — Closing Framework</p>
+  <div class="hint"><div class="hint-dot"></div>Tap any step for full detail</div>
+</header>
+
+<div class="page-layout">
+<div class="chart-wrap">
+<div class="chart" id="chart"></div>
+</div>
+</div>
+
+<div class="modal-overlay" id="overlay" onclick="handleOverlayClick(event)">
+  <div class="modal-sheet" id="sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-badge" id="mBadge"></span>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-scroll">
+      <div class="modal-body" id="mBody"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const steps=[
+  {id:0,num:1,label:"Pre-Close",page:"Page 34",color:"purple",
+   tag:"Set the stage",sub:'Shift mindset from "if" to "when"',
+   goal:"Prime the homeowner to expect a purchase ask without feeling ambushed. Get verbal agreement the project is inevitable — it's no longer a question of whether they'll do it, only when.",
+   how:"Reveal your intention to ask for the sale upfront so the customer isn't caught off-guard. Uncover any smoke screens (hidden objections) before entering the close. Frame urgency around savings available today — not pressure.",
+   script:'"Based on what we have found we agree that this project is no longer a matter of if but when will you do this? Am I right? Since it\'s no longer an if, I want to lay out a way that I can help save you some money if you would be willing to be open minded to getting it done sooner than later. If I can find a package and an affordable payment that works within your budget... would you be willing to get on schedule while I am here?"\n\nClose the door: "I mentioned before that we are offering some of the best savings right now, so all I am asking is you to be open minded. Let me crunch my numbers and work out those figures — sound fair?"',
+   tactics:["Get explicit verbal agreement: 'It's a matter of when, not if'","Expect a rejection at first — proceed anyway","Purpose is to neutralize hesitation before any numbers are on the table","The customer should feel invited, not pressured"],
+   obj:"If they push back on timing, remind them the price is locked for a year — but the savings available today are not. The goal is agreement to listen, not agreement to buy yet."},
+  {id:1,num:2,label:"Call to Action",page:"Page 36",color:"teal",
+   tag:"Qualify objections",sub:"Eliminate all blockers — intro financing & UPS model",
+   goal:"Isolate price as the only remaining barrier. Flush out non-price objections before presenting numbers so they can't be used as excuses later. Introduce financing as the normal, smart way to handle home improvements.",
+   how:"Ask directly: is there anything BESIDES price preventing a decision today? This forces the customer to commit that price is the only issue. Then present the financing model and the Efficiency Business Model (UPS story) to explain why same-day pricing is possible.",
+   script:'"IS THERE ANYTHING OTHER THAN PRICE AND AFFORDABILITY THAT WOULD PREVENT YOU FROM MOVING FORWARD TODAY?"\n\nOn financing: "We work with different finance companies so that we can arrange easy monthly installments. All financing is set up so that any extra you pay goes directly towards the principal, with no pre-payment penalty. It\'s really your own payment plan."\n\nOn the UPS model: "When homeowners are comfortable moving forward on the first visit, we eliminate extra trips and pass those savings directly to you. I\'ll provide two options: a market competitive One Year Price, and our Initial Visit Incentive — extremely slim margins for homeowners ready to move forward today."',
+   tactics:["Ask the blocking-objection question verbatim — locks price as the only issue","Frame financing as flexible, customer-controlled, and no-risk","Use the UPS analogy: fewer return visits = lower costs = better pricing today","Present both options so the incentive feels like a choice, not a trap"],
+   obj:"If they raise concerns about the company, product, or timeline here — address them fully before proceeding. These must be resolved before any price discussion or they'll resurface as objections to every number you present."},
+  {id:2,num:3,label:"One Year Price",page:"Pages 37–38",color:"blue",
+   tag:"Anchor the price",sub:"Present full retail — find their comfortable monthly",
+   goal:"Establish the price anchor with a confident, guaranteed retail quote. Discover the customer's real comfortable monthly payment range by narrowing it down iteratively.",
+   how:"Present the full price confidently and pair it with an aggressive monthly payment. Let silence work. If pushback occurs, reduce the monthly by roughly 20% and ask again. Repeat until you isolate their real number, then confirm it back positively.",
+   script:'"I think you are going to like what I have come up with today! The Duration package is just $45,909 with an aggressive payment of $990/month. How does that $990 fit the monthly budget, or would cash be an option?"\n\nIf too high: "It sounds like the $990 is a bit too much. Not a problem — most families prefer closer to about $800/month. How does that fit the budget?"\n\nIsolating: "I sense some hesitation. How much is too much? Is it $10, $20, $30 a month too much?"\n\nConfirming: "So you\'re saying the monthly needs to be about $500 to move forward? And this wouldn\'t take any food off the table? I have to say — you know your budget very well!"',
+   tactics:["Present confidently — then go silent, let them respond","All further discussion aims at finding an affordable monthly number","Reduce by ~20% increments when rejected","Anything short of a very assertive 'yes' is a no — keep narrowing","Confirm the number back and get their explicit agreement"],
+   obj:"Don't rush past hesitation. The iterative reduction builds trust — they see you working to accommodate them. Each reduction should feel like a genuine effort, not a pre-planned step."},
+  {id:3,num:4,label:"Down Payment",page:"Pages 35–36",color:"teal",
+   tag:"Assess cash",sub:"Position little-money-down as the relief",
+   goal:"Find out whether the customer has funds available and set expectations around the company's low-down-payment model. Make it feel like a relief compared to what other contractors demand.",
+   how:"Walk through how traditional contractors demand ⅔ of the project cost before starting — stressful and risky. Then contrast: the company installs in full with little money down, backed only by a short credit application. Walk away with a commitment.",
+   script:'"Generally, if you like the company, like the product, and like the price — you\'ll move forward, right? At that time, the salesman will ask for 1/3 to 1/2 down, then another 1/3 when the job starts, and the balance when done. That means over 2/3 of your money goes out BEFORE any work begins! We completely pay for and install the job with LITTLE MONEY DOWN. We just take a short credit app. When finished, you can either pay for the job or go with monthly payments. Isn\'t that the way you\'d like to do business?"\n\nIf no funds available: "I appreciate your candor. Have you had the time to set any money aside to be used for this project?"',
+   tactics:["Get a commitment after presenting — don't move on without it","The contrast with competitors builds trust and reduces anxiety","If no funds and can't afford payments → pivot to Oakridge line or partial project","Frame it as: 'We take the financial risk so you don't have to'"],
+   obj:"If the customer is financially stretched and can't commit even to low-down financing, this is the decision point for scoping down the project. Never push someone into a position they've said they can't handle."},
+  {id:4,num:5,label:"Validate",page:"Page 40",color:"amber",
+   tag:"Justify value",sub:"Resell FAB and peace of mind before any discount",
+   goal:"Preemptively defuse the price objection by rebuilding perceived value. The customer must feel the product is worth the full price BEFORE any reduction is offered. This step is non-negotiable.",
+   how:"Ask the customer to name 2–3 features that stood out and explain why they'll solve their problems. Then layer in intangible value: installation quality, warranty, 35 years of experience. Finish by reducing to the ridiculous — break cost over the years they'll be in the home.",
+   script:'"What 2 items stood out to you and why do you think these will solve your issues? After seeing our solution, how much were you hoping to invest in it?"\n\nOn builder grade: "We could always go back to builder grade products — but you\'d be giving up peace of mind, appreciation, and longevity just to save a few dollars short term. I think it\'s safe to say you\'re not looking to cut corners!"\n\nOn intangibles: "What is it really worth to have the best installers, personal concierge, highest rated wind coverage, 35 years of company experience, and a warranty backed by a manufacturer around since 1938?"\n\nReduce to ridiculous: "When you break this down over the next [X years] on a monthly basis — with the home appreciation — it really comes to a very small amount!"\n\nClose the section: "It\'s not that it\'s not worth it — it\'s just maybe a little more than you want to spend today."',
+   tactics:["Let the customer verbalize value themselves — more powerful than you saying it","Write down the items they name — shows you're listening","Never skip this step — offering a discount before validating value cheapens the offer","The final line sets up the discount perfectly: they agree it's worth it, they just want a deal"],
+   obj:"At the end of this step, the customer should agree the product is worth the full price — they just might not be comfortable spending it today. That's the exact setup needed for the discount to have urgency."},
+  {id:5,num:6,label:"First Visit Incentive",page:"Pages 39, 41",color:"coral",
+   tag:"1st discount",sub:"Efficiency pricing for homeowners who decide today",
+   goal:"Give the customer a compelling, justified reason to act now. First price reduction — framed around operational efficiency savings, not desperation. Roughly 25% of jobs close at this step.",
+   how:"You've validated the price. Now justify WHY a lower price is possible today — eliminating repeat visits enables slim-margin pricing. The one-year price is always available. This is about what's possible today only. Go quiet after presenting.",
+   script:'"Since this is something we agree you need done — I would love to have you partner with us any time, but I want to earn your business today. You could get this roof done for $X whether it\'s tomorrow, next week, or next month — it\'s guaranteed for a year. But since you want it done sooner than later, I want to show you a way to save money now. I want to help you get this done now with our money, to make this more affordable, so we can continually push more business in this area. The price comes all the way down to $X and the payment is only $X a month. All I need is your driver\'s license and I can get this done for you."',
+   tactics:["Justify the discount BEFORE revealing it — unexplained discounts destroy trust","Same-day close eliminates return trips — the savings are real, not manufactured","Go completely quiet after presenting — listen for yes or the real objection","~25% of jobs close here — don't rush past this step","The one-year price remains available — this is a choice, not bait-and-switch"],
+   obj:"If they don't close here, note the specific objection carefully — this is the true barrier. Everything in Steps 7 and 8 is designed to chip away at exactly what remains after this step."},
+  {id:6,num:7,label:"Target Marketing Program",page:"Pages 44–45",color:"pink",
+   tag:"2nd discount",sub:"Model home program via live manager call",
+   goal:"Offer a second, exclusive-feeling discount through a staged manager call. Both parties make concessions — building the feeling of a real negotiation. The customer must feel this offer is unavailable to anyone else.",
+   how:"Position the customer's home as a candidate for a marketing program. Call the manager live, present urgency from the inspection, pitch why this house works for the program. Manager calls back with a code, adds value (gutters + soft wash), brings the price to a new low.",
+   script:'Setup: "Look, if you had the means to do this you would, wouldn\'t you? I have an idea that may or may not work — we have a program that isn\'t for everybody, only a select few. If I can convince my manager to use your house as one of these model homes, it could get you to exactly where you need to be."\n\nTo manager on call: "In the inspection I found MULTIPLE points of water entry, and mold growing inside the attic. I can\'t stress this enough — this roof is past its lifespan. They should have gotten this done years ago..."\n\nManager\'s response: "I have great news — I have a green light to pull funding. I can include full gutters and downspouts, a soft wash... and bring this price to ONLY $___. Congratulations and good luck on the approvals."\n\nAssume the sale: "That seems like a no brainer. Grab your driver\'s license and I\'ll get started on the contract."',
+   tactics:["Build exclusivity: 'Not for everybody — only a select few homes qualify'","Live manager call adds powerful third-party validation","During the wait: overcome lingering objections, try to get a price commitment","Manager adds real value (gutters, soft wash) — the deal feels like a win","After the call — assume the sale immediately, don't ask, act"],
+   obj:"Do NOT call the manager back immediately if the homeowner isn't ready. Go back into loops to reiterate urgency and value, then overcome the objection before the second call. The program only works if the customer is already close to yes."},
+  {id:7,num:8,label:"Flex Install",page:"Pages 46–47",color:"gray",
+   tag:"Final offer",sub:"Max savings in exchange for scheduling flexibility",
+   goal:"Last-resort close after all prior steps have failed. The customer believes the process is over — use that moment of relief to present one final unexpected offer. Never accept previous no's without attempting this.",
+   how:"Begin visibly packing up your paperwork, iPad, and samples. When they relax thinking you're done — pivot with 'I want to look at this from a different perspective.' Offer maximum savings in exchange for full scheduling control. Force a binary yes or no — no maybes.",
+   script:'"I want to look at this from a different perspective. You need the roof; we need the business. This does not work for everyone, but I may have something that could work for you — again, not something we can normally do, very contingent on timing. Typically we turn these projects around in 3-5 days. But if it meant saving you additional money, would you be open to being a bit easier on timing?\n\nI would need full control on timing — us coming out between 2 days and 4 weeks. I\'d also need you to agree to us potentially working on a weekend, maybe even a Sunday. We have spent a lot of time here and I need to ask you for a favor — after I show you these savings, just give me a yes or no. We cannot take a maybe at this point.\n\nFor you working with us I am going to offer you total savings of $X. You can have this project for only $X, and that payment can be worked out to $X a month."\n\nAsk for the order: "I am saving you $X today and getting you a payment well below where you said you\'re comfortable. Let\'s get this done once and for all... (extend your handshake)"',
+   tactics:["Pack up first — the psychological reset is essential to this technique","Position as a mutual exchange: scheduling flexibility for savings","Specific terms: 2 day–4 week window, weekend work, 24-48hr notice, possible smaller crew","Say explicitly: 'I can take a no just as graciously as a yes — but I need a yes or no'","Extend the handshake physically as you ask for the order","Call District Manager for a fresh perspective if needed"],
+   obj:"This is the final close. If they still say no, exit professionally — never burn the bridge. Leave the one-year price quote with them and note the account for follow-up. Roof problems don't go away, and they may call back."}
+];
+
+const C={
+  purple:{main:'#8b7ff0',bg:'#2a2645',light:'#c4befa',muted:'#7068c4'},
+  teal:  {main:'#3ecfa0',bg:'#14342a',light:'#a0edd2',muted:'#2a9e7a'},
+  blue:  {main:'#5aabf5',bg:'#142240',light:'#aad4fa',muted:'#3a82c8'},
+  amber: {main:'#f5a623',bg:'#362210',light:'#fad49a',muted:'#c47e10'},
+  coral: {main:'#f06a45',bg:'#37190e',light:'#f8b49e',muted:'#c04e2e'},
+  pink:  {main:'#e063a3',bg:'#38112a',light:'#f2b0d5',muted:'#b0448a'},
+  gray:  {main:'#9a9890',bg:'#222220',light:'#d4d2ca',muted:'#6a6860'},
+  green: {main:'#5abf80',bg:'#14311f',light:'#aadfc0',muted:'#3a9058'}
+};
+
+function arrow(id,color){
+  return `<svg width="2" height="24" style="display:block"><defs><marker id="${id}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M2 1L8 5L2 9" fill="none" stroke="${color}" stroke-width="1.5" stroke-linecap="round"/></marker></defs><line x1="1" y1="0" x2="1" y2="24" stroke="${color}" stroke-width="1.5" stroke-opacity="0.45" marker-end="url(#${id})"/></svg>`;
+}
+
+function renderChart(){
+  const el=document.getElementById('chart');
+  let h='';
+  steps.forEach((s,i)=>{
+    const c=C[s.color];
+    const isLast=i===steps.length-1;
+    h+=`<div class="flow-node">
+      <div class="node-left">
+        <div class="node-num" style="background:${c.main}">${s.num}</div>
+        ${!isLast?`<div class="node-line" style="background:${c.main}"></div>`:''}
+      </div>
+      <div class="node-body">
+        <div class="node-card" style="background:${c.bg};border-color:${c.main}40" onclick="openStep(${s.id})">
+          <div class="card-top">
+            <div class="card-title" style="color:${c.light}">${s.label}</div>
+            <span class="card-tag" style="background:${c.main}20;color:${c.light};border:1px solid ${c.main}40">${s.tag}</span>
+          </div>
+          <div class="card-sub">${s.sub}</div>
+          <div class="card-tap" style="color:${c.light}">→ Tap for full detail</div>
+        </div>
+      </div>
+    </div>`;
+
+    if(i===4){
+      h+=`<div class="connector">${arrow('a4',C.amber.main)}</div>
+      <div class="decision-wrap"><svg width="300" height="78" viewBox="0 0 300 78">
+        <polygon points="150,5 293,39 150,73 7,39" fill="${C.gray.bg}" stroke="${C.gray.main}" stroke-width="1"/>
+        <text x="150" y="35" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="14" font-weight="600" fill="${C.gray.light}">Ready to close?</text>
+        <text x="150" y="53" text-anchor="middle" dominant-baseline="central" font-family="DM Sans,sans-serif" font-size="11" fill="${C.gray.muted}">~25% close here</text>
+      </svg></div>
+      <div class="decision-label">
+        <span style="color:${C.gray.muted}">NO → continue</span>
+        <span style="color:${C.green.main}">YES → close now ✓</span>
+      </div>`;
+    }
+
+    if(!isLast&&i!==4){
+      h+=`<div class="connector">${arrow('a'+i,c.main)}</div>`;
+    }
+  });
+
+  h+=`<div class="connector">${arrow('af',C.gray.main)}</div>
+  <div class="outcomes">
+    <div class="outcome-card" style="background:${C.green.bg};border-color:${C.green.main}40" onclick="openOutcome('close')">
+      <div class="outcome-title" style="color:${C.green.light}">✓ Sale Closed</div>
+      <div class="outcome-sub" style="color:${C.green.muted}">Contract signed, DL collected</div>
+    </div>
+    <div class="outcome-card" style="background:${C.coral.bg};border-color:${C.coral.main}40" onclick="openOutcome('lost')">
+      <div class="outcome-title" style="color:${C.coral.light}">✕ No Sale Today</div>
+      <div class="outcome-sub" style="color:${C.coral.muted}">Oakridge or partial project</div>
+    </div>
+  </div>`;
+
+  el.innerHTML=h;
+}
+
+function buildModal(title,page,accentColor,bodyHTML){
+  document.getElementById('mBadge').style.cssText=`background:${accentColor.bg};color:${accentColor.light};border:1px solid ${accentColor.main}40`;
+  document.getElementById('mBadge').textContent=title;
+  document.getElementById('mBody').innerHTML=`<div class="modal-title" style="color:${accentColor.light}">${page}</div>${bodyHTML}`;
+  const overlay=document.getElementById('overlay');
+  overlay.classList.add('open');
+  document.getElementById('sheet').querySelector('.modal-scroll').scrollTop=0;
+  document.body.style.overflow='hidden';
+}
+
+function openStep(id){
+  const s=steps.find(x=>x.id===id);
+  const c=C[s.color];
+  const scriptFmt=s.script.replace(/\n/g,'<br><br>');
+  buildModal(`Step ${s.num}`,s.label,c,`
+    <div class="modal-page">${s.page}</div>
+    <div class="section"><div class="section-label">Objective</div><div class="section-text">${s.goal}</div></div>
+    <div class="divider"></div>
+    <div class="section"><div class="section-label">How it works</div><div class="section-text">${s.how}</div></div>
+    <div class="divider"></div>
+    <div class="section"><div class="section-label">Key script (verbatim)</div><div class="script-box" style="border-left-color:${c.main}">${scriptFmt}</div></div>
+    <div class="divider"></div>
+    <div class="section"><div class="section-label">Tactics</div><ul class="tactics">${s.tactics.map(t=>`<li><span class="tac-dot" style="background:${c.main}"></span><span>${t}</span></li>`).join('')}</ul></div>
+    <div class="divider"></div>
+    <div class="section"><div class="section-label">Handling objections</div><div class="obj-box">${s.obj}</div></div>`);
+}
+
+function openOutcome(type){
+  const isClose=type==='close';
+  const c=isClose?C.green:C.coral;
+  buildModal('Outcome',isClose?'Sale Closed':'No Sale Today',c,
+    isClose?`<div class="modal-page">Contract signed</div>
+    <div class="section"><div class="section-label">Next steps</div><div class="section-text">Collect the driver's license and begin the contract. The customer may pay in full at completion or proceed with monthly financing payments. All warranties, crew assignments, and timeline apply as discussed.</div></div>
+    <div class="divider"></div>
+    <div class="section"><div class="section-label">Important</div><div class="obj-box">If the Target Marketing Program was used, enter the marketing code into the portal's information section for production tracking before leaving the appointment.</div></div>`:
+    `<div class="modal-page">After all 8 steps</div>
+    <div class="section"><div class="section-label">What to do</div><div class="section-text">If the customer declines after Flex Install, exit professionally — never burn the bridge. Leave the one-year price quote with them. Roof problems don't go away and they may call back.</div></div>
+    <div class="divider"></div>
+    <div class="section"><div class="section-label">Alternative paths</div><ul class="tactics">
+      <li><span class="tac-dot" style="background:${c.main}"></span><span>Pivot to the Oakridge product line — lower price point, still quality</span></li>
+      <li><span class="tac-dot" style="background:${c.main}"></span><span>Propose a partial project — address only the most critical damage</span></li>
+      <li><span class="tac-dot" style="background:${c.main}"></span><span>Leave the one-year guarantee in writing — creates urgency over next 12 months</span></li>
+      <li><span class="tac-dot" style="background:${c.main}"></span><span>Schedule follow-up: "Can I check back in with you in 30 days?"</span></li>
+    </ul></div>`);
+}
+
+function closeModal(){
+  document.getElementById('overlay').classList.remove('open');
+  document.body.style.overflow='';
+}
+
+function handleOverlayClick(e){
+  if(e.target===document.getElementById('overlay'))closeModal();
+}
+
+let startY=0;
+const sheet=document.getElementById('sheet');
+sheet.addEventListener('touchstart',e=>{startY=e.touches[0].clientY;},{passive:true});
+sheet.addEventListener('touchend',e=>{
+  const scroll=sheet.querySelector('.modal-scroll');
+  if(e.changedTouches[0].clientY-startY>80&&scroll.scrollTop===0)closeModal();
+},{passive:true});
+
+renderChart();
+</script>
+</body>
+</html>
